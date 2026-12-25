@@ -1,5 +1,7 @@
 # Cross-Dataset Skeleton-Based Action Quality Assessment (FMS → KIMORE)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25629845.svg)](https://doi.org/10.5281/zenodo.25629845)
+
 Code, split manifests and aggregate result tables for the manuscript:
 
 > **Cross-Dataset Transfer of Skeleton-Based Action Quality Assessment from Functional Movement
@@ -119,6 +121,19 @@ with Holm correction over the 25 (seed, fold) Spearman values.
 | Zero-shot cross-dataset (HistGBR) | FMS→KIMORE ρ = −0.123 (AUROC 0.467); KIMORE→FMS ρ = −0.057 (AUROC 0.494) |
 | Few-shot adaptation, k = 5 (Temporal Transformer) | Linear probe (65 parameters) raises ρ from 0.137 to 0.309; full fine-tuning 0.301 |
 | Attribution agreement across domains | Primary HistGBR: ρ_attr = −0.147, J@5 = 0.25; Temporal Transformer control: ρ_attr = 0.319 ± 0.219 |
+
+## Citation
+
+If you use this code, the split manifests or the result tables, please cite the manuscript and the
+archived release:
+
+> Qin, H.; Chen, L. *Code, split manifests and result tables for: Cross-Dataset Transfer of
+> Skeleton-Based Action Quality Assessment from Functional Movement Screening to Physical
+> Rehabilitation: Transfer Degradation and Low-Data Adaptation* (v1.0.0) [Computer software].
+> Zenodo, 2026. https://doi.org/10.5281/zenodo.25629845
+
+The DOI above is the version DOI of release `v1.0.0`; all versions share the concept DOI
+https://doi.org/10.5281/zenodo.25629844. Machine-readable citation metadata are in `CITATION.cff`.
 
 ## License and contact
 

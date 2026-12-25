@@ -10,6 +10,11 @@ authors:
     given-names: Li
     affiliation: "College of Physical Education and Health, Wenzhou University, Wenzhou, Zhejiang, China"
 version: 1.0.0
+date-released: 2026-12-25
+doi: 10.5281/zenodo.25629845
+identifiers:/n  - type: doi
+    value: 10.5281/zenodo.25629844
+    description: "Concept DOI (all versions)"
 license: MIT
 repository-code: "https://github.com/QinHaoliang123/fms-kimore-aqa"
 keywords:
