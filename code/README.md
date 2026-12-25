@@ -25,7 +25,7 @@ the raw datasets only through the paths documented in the top-level `README.md`
 | `run_joint_layout_sens.py`, `run_sens12.py` | Joint-layout ablation (17 vs 12 joints) |
 | `stats_compare.py` | Paired Wilcoxon signed-rank tests with Holm correction |
 | `summarize_results.py` | Assembles `results/tables.json` and `results/formal_results.md` |
-| `make_figures.py`, `make_supplementary.py` | Fig. 4–7 (600 dpi) and Supplementary Tables S1–S7 |
+| `make_figures.py`, `make_supplementary.py` | Figures 1–4 (600 dpi) and Supplementary Tables S1–S7 |
 | `fetch_kimore_kaggle.py` | Helper to download the public Kaggle KIMORE mirror |
 
 Protocol constants for the deep runs (14 epochs, patience 4, batch 64, 15 % inner

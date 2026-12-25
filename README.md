@@ -3,13 +3,13 @@
 Code, split manifests and aggregate result tables for the manuscript:
 
 > **Cross-Dataset Transfer of Skeleton-Based Action Quality Assessment from Functional Movement
-> Screening to Physical Rehabilitation: Degradation Attribution and Low-Data Adaptation**
+> Screening to Physical Rehabilitation: Transfer Degradation and Low-Data Adaptation**
 > Haoliang Qin, Li Chen (corresponding author)
 > College of Physical Education and Health, Wenzhou University, Wenzhou, Zhejiang, China
 
 The study asks whether skeleton-based action quality assessment (AQA) survives a change of
 recording context: from the Functional Movement Screen dataset (**FMS**, 45 healthy adults,
-7 tests, expert 0–3 ratings, front and side views) to **KIMORE** (78 participants — healthy or
+7 tests, expert 0–3 ratings, front and side views) to **KIMORE** (78 participants, 76 with usable recordings — healthy or
 with low-back pain, Parkinson's disease or stroke — 5 exercises, clinical 0–50 score).
 Both datasets are harmonised to 64 frames, 17 joints and matched binary quality thresholds;
 all splits are by participant.
@@ -20,14 +20,14 @@ all splits are by participant.
 |---|---|
 | `code/` | Data curation, joint mapping, features, models, experiments E1–E6, statistics and figure/supplementary builders (see `code/README.md`) |
 | `splits/folds.json` | Realised subject-wise 5-fold × 5-seed partitions for FMS-front, FMS-side and KIMORE (held-out subjects per fold) |
-| `results/tables.json` | All aggregate numbers behind Tables 2–6, Figs. 4–7 and the abstract (assembled by `code/summarize_results.py`) |
+| `results/tables.json` | All aggregate numbers behind Tables 2–6, Figures 1–4 and the abstract (assembled by `code/summarize_results.py`) |
 | `results/formal_results.md` | Human-readable summary of the same results |
 | `results/stats_wilcoxon.json` | Paired Wilcoxon signed-rank tests + Holm correction over the 25 (seed, fold) Spearman values |
 | `results/e3_adapt_tt.json` | Few-shot adaptation results (regimes, k = 1/3/5, 5 draws) |
 | `results/e6_attr_histgb.json`, `results/e6_attr_tt.json` | Joint-occlusion and temporal-phase attribution results (primary model / deep control) |
 | `results/joint_layout_sens.json` | Joint-layout ablation (17 vs 12 joints) |
 
-Figures (Fig. 4–7) are not stored here; `python code/make_figures.py` regenerates them at
+Figures (Figure 1–4) are not stored here; `python code/make_figures.py` regenerates them at
 600 dpi from the JSON files above.
 
 ## Data (not redistributed)
@@ -86,7 +86,7 @@ python code/run_e6_attr.py --model tt --workers 5
 # 6. Statistics, figures, supplementary tables
 python code/stats_compare.py                       # -> results/stats_wilcoxon.json
 python code/summarize_results.py --deep tt --attr histgb   # -> results/tables.json, formal_results.md
-python code/make_figures.py --deep tt --attr histgb        # -> draft/figures/fig4-7.png (600 dpi)
+python code/make_figures.py --deep tt --attr histgb        # -> draft/figures/fig1-4.png (600 dpi)
 python code/make_supplementary.py                  # -> draft/supplementary_v0.5.md (Tables S1-S7)
 ```
 
