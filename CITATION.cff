@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this code, the split manifests or the result tables, please cite the manuscript and this repository."
+type: software
+title: "Code, split manifests and result tables for: Cross-Dataset Transfer of Skeleton-Based Action Quality Assessment from Functional Movement Screening to Physical Rehabilitation: Transfer Degradation and Low-Data Adaptation"
+authors:
+  - family-names: Qin
+    given-names: Haoliang
+    affiliation: "College of Physical Education and Health, Wenzhou University, Wenzhou, Zhejiang, China"
+  - family-names: Chen
+    given-names: Li
+    affiliation: "College of Physical Education and Health, Wenzhou University, Wenzhou, Zhejiang, China"
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/QinHaoliang123/fms-kimore-aqa"
+keywords:
+  - action quality assessment
+  - skeleton-based action recognition
+  - cross-dataset transfer
+  - domain adaptation
+  - functional movement screen
+  - physical rehabilitation

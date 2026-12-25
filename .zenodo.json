@@ -1,0 +1,28 @@
+{
+  "title": "Code, split manifests and result tables for: Cross-Dataset Transfer of Skeleton-Based Action Quality Assessment from Functional Movement Screening to Physical Rehabilitation: Transfer Degradation and Low-Data Adaptation",
+  "description": "Reference implementation (data curation, joint mapping, features, tabular and deep baselines, few-shot adaptation and occlusion attribution), participant-wise split manifests and aggregate result tables behind the manuscript. Both source datasets (FMS; KIMORE) are public and are not redistributed here. Code and result files are under the MIT License.",
+  "creators": [
+    {
+      "name": "Qin, Haoliang",
+      "affiliation": "College of Physical Education and Health, Wenzhou University, Wenzhou, Zhejiang, China"
+    },
+    {
+      "name": "Chen, Li",
+      "affiliation": "College of Physical Education and Health, Wenzhou University, Wenzhou, Zhejiang, China"
+    }
+  ],
+  "access_right": "open",
+  "license": "MIT",
+  "version": "1.0.0",
+  "language": "eng",
+  "keywords": [
+    "action quality assessment",
+    "skeleton-based action recognition",
+    "cross-dataset transfer",
+    "domain adaptation",
+    "functional movement screen",
+    "physical rehabilitation",
+    "reproducible research"
+  ],
+  "upload_type": "software"
+}
