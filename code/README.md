@@ -1,0 +1,33 @@
+# `code/` — evaluation pipeline
+
+All scripts expect to be run from the repository root (`python code/<script>.py`) and read
+the raw datasets only through the paths documented in the top-level `README.md`
+(`FMS_SKEL_ROOT`, `FMS_SCORES`, `KIMORE_ROOT`). Derived caches go to `cache/`, results to
+`results/`.
+
+| File | Role |
+|---|---|
+| `joint_map.py` | 32-joint FMS and 25-joint KIMORE skeletons mapped to a common 17-joint layout (5 facial placeholders + 12 measured limb joints); validation of the mappings |
+| `fms_dataset.py`, `kimore_dataset.py` | Dataset indexing, curation rules (usable recordings, poor/high labels), sequence normalisation |
+| `fms_smoke.py`, `kimore_smoke.py` | Extract the 184-dim feature cache (`cache/*_features_v1.npz`); also run a non-reported smoke check |
+| `build_seq_cache.py`, `build_fms12_cache.py` | Resampled (64, 17, 3) sequence cache and the 12-joint 139-dim feature variant used in the joint-layout ablation |
+| `features.py` | Fixed-length feature extraction from normalised sequences |
+| `splits.py` | Grouped k-fold / leave-one-subject-out splits (never random by frame); disjointness assertion |
+| `metrics.py` | Spearman, MAE, RMSE, R², QWK, AUROC, bootstrap CIs |
+| `exp_core.py` | Shared evaluation core: dataset registry, nested tuning (Ridge / HistGBR), metric bundle |
+| `models_torch.py`, `models_sota.py` | SkeletonGCN, ST-GCN++, CTR-GCN, Temporal Transformer backbones |
+| `make_split_manifests.py` | Writes `splits/folds.json` (realised 5-fold × 5-seed partitions) |
+| `run_e1_tabular.py`, `run_extra_tabular.py` | E1 in-domain tabular baselines on FMS-front / KIMORE and on FMS-side |
+| `run_deep.py` | E1 / E2 deep backbones (`e1` and `e2` subcommands) |
+| `run_e2_tabular.py` | E2 zero-shot transfer for Ridge and HistGBR |
+| `run_e3_adapt.py` | E3 few-shot adaptation (k = 1, 3, 5; none / linear / adapter / LoRA / full) |
+| `run_e6_attr_histgb.py`, `run_e6_attr.py` | E6 joint-occlusion and temporal-phase attribution for HistGBR (primary) and deep backbones (control) |
+| `run_joint_layout_sens.py`, `run_sens12.py` | Joint-layout ablation (17 vs 12 joints) |
+| `stats_compare.py` | Paired Wilcoxon signed-rank tests with Holm correction |
+| `summarize_results.py` | Assembles `results/tables.json` and `results/formal_results.md` |
+| `make_figures.py`, `make_supplementary.py` | Fig. 4–7 (600 dpi) and Supplementary Tables S1–S7 |
+| `fetch_kimore_kaggle.py` | Helper to download the public Kaggle KIMORE mirror |
+
+Protocol constants for the deep runs (14 epochs, patience 4, batch 64, 15 % inner
+validation) are defined at the top of `run_deep.py`; E3 draws use seeds
+`2026 + 100*k + d` (`d = 0..4`).

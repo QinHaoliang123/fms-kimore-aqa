@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+cache/
+data/
+draft/
+results/ckpt/
+results/e1_tab/
+results/e1_deep_cache/
+results/e2_deep_cache/
+results/e3_cache/
+results/*.npz
+*.log
+*.docx
+*.pdf
+.pytest_cache/
