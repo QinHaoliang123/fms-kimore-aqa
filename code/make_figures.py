@@ -1,4 +1,4 @@
-"""生成 Fig. 4–7（matplotlib，无中文字体依赖，英文标签）→ draft/figures/fig4.png ... fig7.png。"""
+"""生成 Figure 1–4（matplotlib，无中文字体依赖，英文标签）→ draft/figures/fig1.png ... fig4.png。"""
 from __future__ import annotations
 
 import json
@@ -65,7 +65,7 @@ def fig4(tables):
         ax.axhline(0.5 if "AUROC" in title else 0, color="black", lw=0.6, ls=":")
     fig.suptitle("Zero-shot cross-dataset transfer (Feature + HistGBR, primary model)", fontsize=10)
     fig.tight_layout()
-    fig.savefig(FIG / "fig4.png", dpi=600)
+    fig.savefig(FIG / "fig1.png", dpi=600)
     plt.close(fig)
 
 
@@ -95,7 +95,7 @@ def fig5(e3):
     name = {"tt": "Temporal Transformer", "stgcnpp": "ST-GCN++", "skelgcn": "SkeletonGCN"}.get(e3["model"], e3["model"])
     fig.suptitle(f"Few-shot adaptation to KIMORE ({name} backbone, KIMORE clinical score supervision)", fontsize=9.5)
     fig.tight_layout(rect=(0, 0.08, 1, 1))
-    fig.savefig(FIG / "fig5.png", dpi=600)
+    fig.savefig(FIG / "fig2.png", dpi=600)
     plt.close(fig)
 
 
@@ -111,11 +111,11 @@ def fig6(e6):
     ax.set_xticklabels([j.replace("_", " ") for j in joints], rotation=40, ha="right", fontsize=7.5)
     ax.set_ylabel("mean |Δscore| (0–1 scale)")
     ai = e6["agreement_indomain"]
-    ax.set_title(f"Joint occlusion sensitivity: ρ_attr = {ai['rho_mean']:.2f}, J@5 = {ai['j5_mean']:.2f}", fontsize=9.5)
+    ax.set_title(rf"Joint occlusion sensitivity: $\rho_{{\mathrm{{attr}}}}$ = {ai['rho_mean']:.2f}, J@5 = {ai['j5_mean']:.2f}", fontsize=9.5)
     ax.legend(fontsize=8, frameon=False)
     ax.grid(axis="y", alpha=0.25, lw=0.5)
     fig.tight_layout()
-    fig.savefig(FIG / "fig6.png", dpi=600)
+    fig.savefig(FIG / "fig3.png", dpi=600)
     plt.close(fig)
 
 
@@ -136,7 +136,7 @@ def fig7(e6):
     axes[0].set_yticks(range(len(e6["joints"])))
     axes[0].set_yticklabels([j.replace("_", " ") for j in e6["joints"]], fontsize=7.5)
     fig.colorbar(im, ax=axes, fraction=0.025, pad=0.02, label="mean |Δscore|")
-    fig.savefig(FIG / "fig7.png", dpi=600)
+    fig.savefig(FIG / "fig4.png", dpi=600)
     plt.close(fig)
 
 

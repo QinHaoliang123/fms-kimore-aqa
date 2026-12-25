@@ -20,14 +20,20 @@ the raw datasets only through the paths documented in the top-level `README.md`
 | `run_e1_tabular.py`, `run_extra_tabular.py` | E1 in-domain tabular baselines on FMS-front / KIMORE and on FMS-side |
 | `run_deep.py` | E1 / E2 deep backbones (`e1` and `e2` subcommands) |
 | `run_e2_tabular.py` | E2 zero-shot transfer for Ridge and HistGBR |
-| `run_e3_adapt.py` | E3 few-shot adaptation (k = 1, 3, 5; none / linear / adapter / LoRA / full) |
+| `run_e3_adapt.py` | E3 few-shot adaptation (k = 1, 3, 5; none / linear / adapter / LoRA / full; `--draws 20` for the revised protocol) |
+| `make_tt_ckpts.py` | Trains the additional Temporal Transformer checkpoints (seeds 5–19) needed for 20 draws |
+| `e3_paired_diffs.py` | Paired same-draw differences vs. no adaptation with bootstrap 95 % intervals (Table 6 note) |
+| `mean_predictor_infold.py` | Fold-internal mean predictor behind the Mean rows of Tables 2–3 |
+| `run_train_fit.py` | In-sample training-subset ρ of the deep backbones under the same seeds, folds and early stopping (Table S9) |
+| `run_k5_histgb.py` | k-shot HistGBR reference fitted on the same 20 draws |
+| `features25.py`, `build_kimore25_cache.py`, `run_kimore25_e1.py` | KIMORE native 25-joint layout control, Ridge / HistGBR (Table S8) |
 | `run_e6_attr_histgb.py`, `run_e6_attr.py` | E6 joint-occlusion and temporal-phase attribution for HistGBR (primary) and deep backbones (control) |
 | `run_joint_layout_sens.py`, `run_sens12.py` | Joint-layout ablation (17 vs 12 joints) |
 | `stats_compare.py` | Paired Wilcoxon signed-rank tests with Holm correction |
 | `summarize_results.py` | Assembles `results/tables.json` and `results/formal_results.md` |
-| `make_figures.py`, `make_supplementary.py` | Figures 1–4 (600 dpi) and Supplementary Tables S1–S7 |
+| `make_figures.py`, `make_supplementary.py` | Figures 1–4 (600 dpi) and Supplementary Tables S1–S7 (S8–S10 are assembled from the result JSONs above) |
 | `fetch_kimore_kaggle.py` | Helper to download the public Kaggle KIMORE mirror |
 
 Protocol constants for the deep runs (14 epochs, patience 4, batch 64, 15 % inner
 validation) are defined at the top of `run_deep.py`; E3 draws use seeds
-`2026 + 100*k + d` (`d = 0..4`).
+`2026 + 100*k + d` (`d = 0..19` in the revised protocol; the original run used `d = 0..4`).

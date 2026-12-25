@@ -34,7 +34,7 @@ RESULTS = ec.RESULTS
 CKPT = RESULTS / "ckpt"
 E3_CACHE = RESULTS / "e3_cache"
 KS = [1, 3, 5]
-DRAWS = list(range(5))
+DRAWS = list(range(5))  # 旧协议；--draws N 可扩到 N（需 ckpt s0..N-1）
 EPOCHS = 40
 LR = 1e-3
 WD = 1e-4
@@ -287,6 +287,7 @@ def run_task(args):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default="stgcnpp")
+    ap.add_argument("--draws", type=int, default=len(DRAWS))
     ap.add_argument("--epochs", type=int, default=EPOCHS)
     ap.add_argument("--workers", type=int, default=5)
     ap.add_argument("--threads", type=int, default=1)
@@ -294,8 +295,9 @@ def main():
     m = a.model
     E3_CACHE.mkdir(parents=True, exist_ok=True)
 
+    draws = list(range(int(a.draws)))
     tasks = []
-    for d in DRAWS:
+    for d in draws:
         if not (CKPT / f"{m}_fms_front_s{d}.pt").exists():
             raise FileNotFoundError(CKPT / f"{m}_fms_front_s{d}.pt")
         for k in KS:
@@ -327,7 +329,7 @@ def main():
                 "secs_mean": float(np.mean([x["secs"] for x in rows])),
             }
     params_full = sum(p.numel() for p in run_deep.build_model(m).parameters())
-    out = {"model": m, "epochs": a.epochs, "ks": KS, "draws": DRAWS, "n_params_full": int(params_full),
+    out = {"model": m, "epochs": a.epochs, "ks": KS, "draws": draws, "n_params_full": int(params_full),
            "summary": summary, "records": recs}
     (RESULTS / f"e3_adapt_{m}.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
     print(json.dumps(summary, indent=1))

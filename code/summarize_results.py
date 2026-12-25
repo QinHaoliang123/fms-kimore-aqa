@@ -62,12 +62,35 @@ def oof_summary(key, method):
     return out
 
 
+def infold_mean(key):
+    """Fold-internal mean predictor (results/mean_predictor_infold.json).
+
+    The pooled-OOF constant predictor reverses order across folds (rho < 0,
+    AUROC < 0.5); recomputing within each fold gives the no-signal value
+    (rho = 0, QWK = 0, AUROC = 0.5) and keeps the code path reproducible.
+    """
+    p = ec.RESULTS / "mean_predictor_infold.json"
+    if not p.exists():
+        return None
+    d = json.loads(p.read_text(encoding="utf-8"))
+    m = d.get(key, {}).get("metric")
+    if not m:
+        return None
+    def _c(x):
+        return 0.0 if abs(float(x)) < 5e-4 else float(x)
+    return {k: (_c(v["mean"]), _c(v["sd"])) for k, v in m.items()}
+
+
 def e1_table(key):
     rows, raw = [], {}
+    infold = infold_mean(key)
     for m in ORDER:
         if m not in TAB and m not in DEEP:
             continue
-        s = oof_summary(key, m)
+        if m == "mean" and infold is not None:
+            s = infold
+        else:
+            s = oof_summary(key, m)
         if s is None:
             continue
         raw[m] = {k: s[k] for k in ("rho", "mae", "qwk", "auc_poor")}
@@ -351,6 +374,8 @@ def main():
         L.append(f"\n## {title}\n\n| Method | Spearman ρ | MAE | QWK | AUROC(poor) |\n|---|---|---|---|---|\n")
         for r in rows:
             L.append("| " + " | ".join(r) + " |\n")
+        L.append("\n- Mean predictor 行为折内口径（`results/mean_predictor_infold.json`）：常数预测在折间汇总排序时反向，"
+                 "故读作无信号参照（ρ = 0、QWK = 0、AUROC = 0.5）。\n")
     # primary
     primary = a.primary
     if primary is None:
@@ -432,7 +457,7 @@ def main():
         d = json.loads(e3p.read_text(encoding="utf-8"))
         out["table6"] = d
         s = d["summary"]
-        L.append(f"\n## Table 6. 少样本适配（主干 {LABEL.get(a.deep, a.deep)}，KIMORE 目标域，5 次抽样）\n\n")
+        L.append(f"\n## Table 6. 少样本适配（主干 {LABEL.get(a.deep, a.deep)}，KIMORE 目标域，{len(d['draws'])} 次抽样）\n\n")
         L.append("| Regime | k | Trainable params | Ratio | Time (s) | ρ | AUROC |\n|---|---|---|---|---|---|---|\n")
         nfull = d["n_params_full"]
         # none：与各 k 同一 held-out 补集上的零样本（按 draw 平均）
@@ -450,6 +475,9 @@ def main():
                 L.append(f"| {reg} | {k} | {r['params']} | {r['params']/nfull*100:.1f}% | "
                          f"{r['secs_mean']:.1f} | {r['rho_mean']:.3f} ± {r['rho_sd']:.3f} | "
                          f"{r['auc_mean']:.3f} ± {r['auc_sd']:.3f} |\n")
+        pdp = ec.RESULTS / "e3_paired_diffs.json"
+        if pdp.exists():
+            L.append("\n- 配对差值（同 draw，对 no adaptation，bootstrap 95% 区间）：`results/e3_paired_diffs.json`。\n")
     # ---- E6 ----
     e6p = ec.RESULTS / f"e6_attr_{a.attr}.json"
     if e6p.exists():

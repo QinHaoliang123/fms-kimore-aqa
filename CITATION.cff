@@ -5,17 +5,21 @@ title: "Code, split manifests and result tables for: Cross-Dataset Transfer of S
 authors:
   - family-names: Qin
     given-names: Haoliang
+    orcid: "https://orcid.org/0009-0001-8264-4824"
     affiliation: "College of Physical Education and Health, Wenzhou University, Wenzhou, Zhejiang, China"
   - family-names: Chen
     given-names: Li
     affiliation: "College of Physical Education and Health, Wenzhou University, Wenzhou, Zhejiang, China"
-version: 1.0.0
-date-released: 2026-12-25
-doi: 10.5281/zenodo.25629845
+version: 1.1.0
+date-released: 2026-12-26
+doi: 10.5281/zenodo.25629844
 identifiers:
   - type: doi
     value: 10.5281/zenodo.25629844
     description: "Concept DOI (all versions)"
+  - type: doi
+    value: 10.5281/zenodo.25629845
+    description: "Version DOI of release v1.0.0 (initial release)"
 license: MIT
 repository-code: "https://github.com/QinHaoliang123/fms-kimore-aqa"
 keywords:
