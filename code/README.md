@@ -22,16 +22,22 @@ the raw datasets only through the paths documented in the top-level `README.md`
 | `run_e2_tabular.py` | E2 zero-shot transfer for Ridge and HistGBR |
 | `run_e3_adapt.py` | E3 few-shot adaptation (k = 1, 3, 5; none / linear / adapter / LoRA / full; `--draws 20` for the revised protocol) |
 | `make_tt_ckpts.py` | Trains the additional Temporal Transformer checkpoints (seeds 5–19) needed for 20 draws |
-| `e3_paired_diffs.py` | Paired same-draw differences vs. no adaptation with bootstrap 95 % intervals (Table 6 note) |
+| `e3_paired_diffs.py` | Paired same-draw differences vs. no adaptation with bootstrap 95 % intervals (Table 7 note) |
 | `mean_predictor_infold.py` | Fold-internal mean predictor behind the Mean rows of Tables 2–3 |
-| `run_train_fit.py` | In-sample training-subset ρ of the deep backbones under the same seeds, folds and early stopping (Table S9) |
+| `run_train_fit.py` | In-sample training-subset ρ of the deep backbones under the same seeds, folds and early stopping (Table S2) |
 | `run_k5_histgb.py` | k-shot HistGBR reference fitted on the same 20 draws |
-| `features25.py`, `build_kimore25_cache.py`, `run_kimore25_e1.py` | KIMORE native 25-joint layout control, Ridge / HistGBR (Table S8) |
+| `features25.py`, `build_kimore25_cache.py`, `run_kimore25_e1.py` | KIMORE native 25-joint layout control, Ridge / HistGBR (part of Table S6) |
+| `build_fms25_cache.py`, `v17_joint25.py`, `v17_joint25_ci.py` | Native 25-joint layout on both datasets (FMS 32 Azure Kinect joints mapped to the 25 Kinect v2 names): in-domain (Table S6) and cross-dataset transfer with subject-level bootstrap intervals (Table S9) |
+| `v17_features.py`, `v17_featvars_runs.py` | Feature-representation variants and skeleton signal diagnostics (Table 8; Tables S18–S19) |
+| `v17_itemfree.py`, `v17_itemfree_ci.py` | Item-free (within-item-centred) transfer of the primary model and its bootstrap intervals (Table 5; Table S17) |
+| `v17_e3.py`, `v17_boot.py`, `v17_paired.py` | 20-draw adaptation study at 20 seeds, draw-level and subject-cluster bootstraps, HistGBR k-shot and joint references (Table 7; Table S12) |
+| `v17_misc.py` | Occlusion 96-cell tests (Table S14), QWK binning (Table S4), exercise/family correlation and duration facts (Table S19) |
+| `make_figures_v17.py` | Figures 1–4 of the reported manuscript (600 dpi) |
 | `run_e6_attr_histgb.py`, `run_e6_attr.py` | E6 joint-occlusion and temporal-phase attribution for HistGBR (primary) and deep backbones (control) |
 | `run_joint_layout_sens.py`, `run_sens12.py` | Joint-layout ablation (17 vs 12 joints) |
 | `stats_compare.py` | Paired Wilcoxon signed-rank tests with Holm correction |
 | `summarize_results.py` | Assembles `results/tables.json` and `results/formal_results.md` |
-| `make_figures.py`, `make_supplementary.py` | Figures 1–4 (600 dpi) and Supplementary Tables S1–S7 (S8–S10 are assembled from the result JSONs above) |
+| `make_figures.py`, `make_supplementary.py` | Figures and supplementary tables of the earlier drafts (kept for reference; the reported Tables S1–S19 are assembled from the result JSONs above) |
 | `fetch_kimore_kaggle.py` | Helper to download the public Kaggle KIMORE mirror |
 
 Protocol constants for the deep runs (14 epochs, patience 4, batch 64, 15 % inner

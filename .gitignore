@@ -9,6 +9,9 @@ results/e1_deep_cache/
 results/e2_deep_cache/
 results/e3_cache/
 results/*.npz
+!results/v17_*.npz
+!results/e6_attr_histgb.npz
+!results/oof_e1_*_histgb.npz
 *.log
 *.docx
 *.pdf

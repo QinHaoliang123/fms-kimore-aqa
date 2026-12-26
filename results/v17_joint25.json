@@ -1,0 +1,306 @@
+{
+ "indomain": {
+  "fms_front": {
+   "n": 1811,
+   "n_features": 256,
+   "summary": {
+    "ridge": {
+     "rho": {
+      "mean": 0.185277987532066,
+      "sd": 0.038821100810477974
+     },
+     "mae": {
+      "mean": 0.3935215680853298,
+      "sd": 0.017479832728515405
+     },
+     "qwk": {
+      "mean": 0.11970454068117198,
+      "sd": 0.048269897224139297
+     },
+     "auc_poor": {
+      "mean": 0.6598730718153029,
+      "sd": 0.026496839308138415
+     }
+    },
+    "histgb": {
+     "rho": {
+      "mean": 0.3129067434592322,
+      "sd": 0.025350273673779955
+     },
+     "mae": {
+      "mean": 0.35273124164734354,
+      "sd": 0.006907829336202573
+     },
+     "qwk": {
+      "mean": 0.21216222985839356,
+      "sd": 0.01795083360391128
+     },
+     "auc_poor": {
+      "mean": 0.7277387884359996,
+      "sd": 0.022688190980389936
+     }
+    }
+   }
+  },
+  "fms_side": {
+   "n": 1807,
+   "n_features": 256,
+   "summary": {
+    "ridge": {
+     "rho": {
+      "mean": 0.18772980390417954,
+      "sd": 0.017331083599359167
+     },
+     "mae": {
+      "mean": 0.36638047868993046,
+      "sd": 0.007274542269912322
+     },
+     "qwk": {
+      "mean": 0.03832236890497045,
+      "sd": 0.0259188637316774
+     },
+     "auc_poor": {
+      "mean": 0.6495224756500988,
+      "sd": 0.018839187627558807
+     }
+    },
+    "histgb": {
+     "rho": {
+      "mean": 0.2376120760055287,
+      "sd": 0.01004453537437186
+     },
+     "mae": {
+      "mean": 0.3629118817526304,
+      "sd": 0.0028649563311490974
+     },
+     "qwk": {
+      "mean": 0.14624698905541303,
+      "sd": 0.022996040109136112
+     },
+     "auc_poor": {
+      "mean": 0.6714560780016182,
+      "sd": 0.013582668581126655
+     }
+    }
+   }
+  }
+ },
+ "transfer": {
+  "fms_front->fms_front": {
+   "ridge": {
+    "rho_mean": 0.5455920985405746,
+    "rho_sd": 0.0,
+    "auc_poor_mean": 0.864628664827868,
+    "params": {
+     "alpha": 10.0
+    }
+   },
+   "histgb": {
+    "rho_mean": 0.8191256757303538,
+    "rho_sd": 1.2412670766236366e-16,
+    "auc_poor_mean": 1.0,
+    "params": {
+     "cfg": {
+      "learning_rate": 0.1,
+      "max_iter": 200,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 20,
+      "l2_regularization": 1.0
+     }
+    }
+   }
+  },
+  "fms_front->fms_side": {
+   "ridge": {
+    "rho_mean": 0.12502550341807833,
+    "rho_sd": 0.0,
+    "auc_poor_mean": 0.5089231761898422,
+    "params": {
+     "alpha": 10.0
+    }
+   },
+   "histgb": {
+    "rho_mean": 0.16928023168081408,
+    "rho_sd": 0.0,
+    "auc_poor_mean": 0.56555525968107,
+    "params": {
+     "cfg": {
+      "learning_rate": 0.1,
+      "max_iter": 200,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 20,
+      "l2_regularization": 1.0
+     }
+    }
+   }
+  },
+  "fms_front->kimore": {
+   "ridge": {
+    "rho_mean": -0.033359931828077734,
+    "rho_sd": 0.0,
+    "auc_poor_mean": 0.5626785714285715,
+    "params": {
+     "alpha": 10.0
+    }
+   },
+   "histgb": {
+    "rho_mean": -0.05832084959734311,
+    "rho_sd": 7.757919228897728e-18,
+    "auc_poor_mean": 0.4230952380952381,
+    "params": {
+     "cfg": {
+      "learning_rate": 0.1,
+      "max_iter": 200,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 20,
+      "l2_regularization": 1.0
+     }
+    }
+   }
+  },
+  "fms_side->fms_front": {
+   "ridge": {
+    "rho_mean": 0.06356111857429099,
+    "rho_sd": 0.0,
+    "auc_poor_mean": 0.5224818674021862,
+    "params": {
+     "alpha": 1000.0
+    }
+   },
+   "histgb": {
+    "rho_mean": 0.14176703015298417,
+    "rho_sd": 0.0,
+    "auc_poor_mean": 0.6364235366227398,
+    "params": {
+     "cfg": {
+      "learning_rate": 0.1,
+      "max_iter": 200,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 10,
+      "l2_regularization": 1.0
+     }
+    }
+   }
+  },
+  "fms_side->fms_side": {
+   "ridge": {
+    "rho_mean": 0.3969894315023466,
+    "rho_sd": 0.0,
+    "auc_poor_mean": 0.7826329642868116,
+    "params": {
+     "alpha": 1000.0
+    }
+   },
+   "histgb": {
+    "rho_mean": 0.8195305777748205,
+    "rho_sd": 0.0,
+    "auc_poor_mean": 1.0,
+    "params": {
+     "cfg": {
+      "learning_rate": 0.1,
+      "max_iter": 200,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 10,
+      "l2_regularization": 1.0
+     }
+    }
+   }
+  },
+  "fms_side->kimore": {
+   "ridge": {
+    "rho_mean": -0.31565709934661473,
+    "rho_sd": 0.0,
+    "auc_poor_mean": 0.32648809523809524,
+    "params": {
+     "alpha": 1000.0
+    }
+   },
+   "histgb": {
+    "rho_mean": 0.026968601554912135,
+    "rho_sd": 0.0,
+    "auc_poor_mean": 0.5078571428571429,
+    "params": {
+     "cfg": {
+      "learning_rate": 0.1,
+      "max_iter": 200,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 10,
+      "l2_regularization": 1.0
+     }
+    }
+   }
+  },
+  "kimore->fms_front": {
+   "ridge": {
+    "rho_mean": 0.036524050665286946,
+    "rho_sd": 0.0,
+    "auc_poor_mean": 0.5967872101338236,
+    "params": {
+     "alpha": 30.0
+    }
+   },
+   "histgb": {
+    "rho_mean": -0.007036384540691348,
+    "rho_sd": 0.0,
+    "auc_poor_mean": 0.5358259270609869,
+    "params": {
+     "cfg": {
+      "learning_rate": 0.1,
+      "max_iter": 200,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "l2_regularization": 1.0
+     }
+    }
+   }
+  },
+  "kimore->fms_side": {
+   "ridge": {
+    "rho_mean": 0.09985773656915893,
+    "rho_sd": 0.0,
+    "auc_poor_mean": 0.5923247882505965,
+    "params": {
+     "alpha": 30.0
+    }
+   },
+   "histgb": {
+    "rho_mean": -0.032178862365030196,
+    "rho_sd": 0.0,
+    "auc_poor_mean": 0.5403296838353526,
+    "params": {
+     "cfg": {
+      "learning_rate": 0.1,
+      "max_iter": 200,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "l2_regularization": 1.0
+     }
+    }
+   }
+  },
+  "kimore->kimore": {
+   "ridge": {
+    "rho_mean": 0.7976230280535467,
+    "rho_sd": 0.0,
+    "auc_poor_mean": 0.9601785714285714,
+    "params": {
+     "alpha": 30.0
+    }
+   },
+   "histgb": {
+    "rho_mean": 0.9993506228770646,
+    "rho_sd": 1.2412670766236366e-16,
+    "auc_poor_mean": 1.0,
+    "params": {
+     "cfg": {
+      "learning_rate": 0.1,
+      "max_iter": 200,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "l2_regularization": 1.0
+     }
+    }
+   }
+  }
+ }
+}

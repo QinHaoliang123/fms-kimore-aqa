@@ -4,8 +4,8 @@
 
 Code, split manifests and aggregate result tables for the manuscript:
 
-> **Cross-Dataset Transfer of Skeleton-Based Action Quality Assessment from Functional Movement
-> Screening to Physical Rehabilitation: Transfer Degradation and Low-Data Adaptation**
+> **Cross-Dataset Transfer of Skeleton-Based Action Quality Assessment in Physical Education and
+> Rehabilitation: Transfer Degradation and Low-Data Adaptation**
 > Haoliang Qin (ORCID 0009-0001-8264-4824), Li Chen (corresponding author)
 > College of Physical Education and Health, Wenzhou University, Wenzhou, Zhejiang, China
 
@@ -22,20 +22,30 @@ all splits are by participant.
 |---|---|
 | `code/` | Data curation, joint mapping, features, models, experiments E1–E6, statistics and figure/supplementary builders (see `code/README.md`) |
 | `splits/folds.json` | Realised subject-wise 5-fold × 5-seed partitions for FMS-front, FMS-side and KIMORE (held-out subjects per fold) |
-| `results/tables.json` | All aggregate numbers behind Tables 2–6, Figures 1–4 and the abstract (assembled by `code/summarize_results.py`) |
+| `results/tables.json` | All aggregate numbers behind Tables 2–6, Figures 1–4 and the abstract (assembled by `code/summarize_results.py`); Tables 7–8 and Tables S1–S19 are assembled from the `results/v17_*.json` files below |
 | `results/formal_results.md` | Human-readable summary of the same results |
 | `results/stats_wilcoxon.json` | Paired Wilcoxon signed-rank tests + Holm correction over the 25 (seed, fold) Spearman values |
 | `results/e3_adapt_tt.json` | Few-shot adaptation results (regimes, k = 1/3/5, 20 draws, Temporal Transformer backbone) |
 | `results/e3_paired_diffs.json` | Paired (same-draw) differences of each adaptation regime vs. no adaptation, with bootstrap 95% intervals (20,000 resamples) |
 | `results/mean_predictor_infold.json` | Fold-internal mean (constant) predictor behind the Mean rows of Tables 2–3 (ρ = 0, QWK = 0, AUROC = 0.5) |
-| `results/train_fit.json` | In-sample training-subset ρ of the three deep backbones (Supplementary Table S9) |
-| `results/kimore25_e1.json` | KIMORE native 25-joint layout control, Ridge / HistGBR (Supplementary Table S8) |
+| `results/train_fit.json` | In-sample training-subset ρ of the three deep backbones (Table S2) |
+| `results/kimore25_e1.json` | KIMORE native 25-joint layout control, Ridge / HistGBR (part of Table S6) |
 | `results/k5_histgb.json` | k-shot HistGBR reference fitted on the same 20 draws |
 | `results/e6_attr_histgb.json`, `results/e6_attr_tt.json` | Joint-occlusion and temporal-phase attribution results (primary model / deep control) |
 | `results/joint_layout_sens.json` | Joint-layout ablation (17 vs 12 joints) |
+| `results/v17_itemfree.json`, `results/v17_itemfree_ci.json` | Item-free transfer of the primary model and its subject-level bootstrap intervals (Table 5; Table S17) |
+| `results/v17_featvars.json` | Feature-representation variants of the primary model (Table 8; Table S18) |
+| `results/v17_sensor_diag.json`, `results/v17_diag_fms.json`, `results/v17_diag_kimore.json` | Skeleton signal diagnostics and recording-length summaries (Table S19; Section 2.2) |
+| `results/v17_e3_preds.npz`, `results/v17_histgb_preds.npz`, `results/v17_tt_pool.npz` | Per-draw test-set predictions of the 20-draw adaptation study (deep regimes, k-shot and joint HistGBR references) and pooled backbone features |
+| `results/v17_e3_records.json`, `results/v17_histgb_records.json` | Per-run records of the adaptation study (training size, selected probe penalty, fit time) |
+| `results/v17_boot.json`, `results/v17_paired.json` | Draw-level and subject-cluster intervals of the adaptation study (Table 7; Table S12) and paired contrasts of the HistGBR references |
+| `results/v17_misc.json` | Occlusion 96-cell correlation and permutation tests (Table S14), QWK binning (Table S4), exercise/family correlation and duration facts (Table S19) |
+| `results/v17_healthy_ci.json` | Subject-cluster interval of the healthy-adults-only transfer check (Table S16) |
+| `results/v17_joint25.json`, `results/v17_joint25_ci.json`, `results/v17_joint25_indomain_full.json`, `results/v17_joint25_oof_*.npz` | Native 25-joint layout: in-domain replication (Table S6) and cross-dataset transfer with intervals (Table S9); the FMS 25-joint features are rebuilt by `code/build_fms25_cache.py` |
 
-Figures (Figure 1–4) are not stored here; `python code/make_figures.py` regenerates them at
-600 dpi from the JSON files above.
+Figures (Figure 1–4) are not stored here; `python code/make_figures_v17.py` regenerates the
+four figures of the reported manuscript at 600 dpi from the JSON files above (`code/make_figures.py`
+is kept for the earlier drafts).
 
 ## Data (not redistributed)
 
@@ -96,6 +106,20 @@ python code/run_k5_histgb.py                       # -> results/k5_histgb.json
 python code/build_kimore25_cache.py                # native 25-joint KIMORE features (needs KIMORE_ROOT)
 python code/run_kimore25_e1.py --workers 6         # -> results/kimore25_e1.json
 
+# 4c. Added analyses of the v0.17 revision (repository v1.2.0)
+python code/v17_features.py                        # feature variants + diagnostics -> cache/*_featvars_v17.npz, results/v17_diag_*.json, v17_sensor_diag.json
+python code/v17_featvars_runs.py                   # -> results/v17_featvars.json
+python code/v17_itemfree.py                        # -> results/v17_itemfree.json
+python code/v17_itemfree_ci.py                     # -> results/v17_itemfree_ci.json
+python code/v17_e3.py --workers 5                  # needs results/ckpt seeds 0..19 -> results/v17_tt_pool.npz, v17_e3_preds.npz, v17_e3_records.json, v17_histgb_*.json/npz
+python code/v17_boot.py                            # -> results/v17_boot.json      (reads the two prediction archives only)
+python code/v17_paired.py                          # -> results/v17_paired.json    (reads the two prediction archives only)
+python code/v17_misc.py                            # -> results/v17_misc.json      (also needs cache/*_qc_rows.json and cache/*_features_v1.npz)
+python code/build_fms25_cache.py                   # FMS 32 -> 25 joints (needs FMS_SKEL_ROOT) -> cache/fms25_features_v1.npz
+python code/v17_joint25.py --stage all --workers 7 # -> results/v17_joint25.json  (nested tuning; 250 fold fits)
+python code/v17_joint25_ci.py                      # -> results/v17_joint25_ci.json
+python code/make_figures_v17.py                    # -> draft/figures/fig1-4.png  (the four figures of the reported manuscript)
+
 # 5. E6 — occlusion attribution (primary HistGBR; deep control Temporal Transformer)
 python code/run_e6_attr_histgb.py --workers 5
 python code/run_e6_attr.py --model tt --workers 5
@@ -138,11 +162,14 @@ folds (constant within a fold; no pool-across-folds aggregation).
 | In-domain best (Feature+HistGBR) | FMS-front ρ = 0.362 (AUROC 0.740); KIMORE ρ = 0.680 (AUROC 0.889) |
 | Deep backbones in-domain | Temporal Transformer 0.085 (FMS) / 0.253 (KIMORE); SkeletonGCN and ST-GCN++ weaker |
 | Zero-shot cross-dataset (HistGBR) | FMS→KIMORE ρ = −0.123 (AUROC 0.467); KIMORE→FMS ρ = −0.057 (AUROC 0.494) |
-| Few-shot adaptation, k = 5 (Temporal Transformer, 20 draws) | No adaptation 0.115; linear probe (65 parameters) 0.219; full fine-tuning 0.231; in-domain level of the backbone 0.253 |
+| Few-shot adaptation, k = 5 (Temporal Transformer, 20 draws) | No adaptation 0.115; linear probe (65 parameters) 0.222; full fine-tuning 0.231; in-domain level of the backbone 0.253 |
 | k-shot HistGBR reference (20 draws) | ρ = 0.017 / 0.146 / 0.264 for k = 1 / 3 / 5 (same participants as E3) |
-| Deep backbones in-sample fit (Table S9) | Training-subset ρ 0.09–0.34 across the six backbone–dataset cells |
-| KIMORE native 25-joint control (Table S8) | Ridge 0.599, HistGBR 0.653 (vs. 0.608 / 0.680 on the 17-joint layout) |
+| Deep backbones in-sample fit (Table S2) | Training-subset ρ 0.09–0.34 across the six backbone–dataset cells |
+| Native 25-joint layout, in-domain (Table S6) | KIMORE Ridge 0.599, HistGBR 0.653 (vs. 0.608 / 0.680 on the 17-joint layout); FMS-front / FMS-side HistGBR 0.313 / 0.238 (vs. 0.362 / 0.262) |
+| Native 25-joint layout, transfer (Table S9) | Every cross-dataset cell of the primary model within 0.06 ρ of zero; within-FMS views +0.169 / +0.142 |
+| Item-free transfer (Table 5) | In-domain 0.339 (FMS-front) / 0.646 (KIMORE); transfer −0.071 / −0.076 (FMS → KIMORE), +0.111 / +0.138 (KIMORE → FMS) |
 | Attribution agreement across domains | Primary HistGBR: ρ_attr = −0.147, J@5 = 0.25; Temporal Transformer control: ρ_attr = 0.319 ± 0.219 |
+| Occlusion profile agreement (Table S14) | Pooled 96-cell ρ = +0.277; joint-label permutation p = 0.27; cell-level permutation p = 0.006 |
 
 ## Citation
 
@@ -150,8 +177,8 @@ If you use this code, the split manifests or the result tables, please cite the 
 archived release:
 
 > Qin, H.; Chen, L. *Code, split manifests and result tables for: Cross-Dataset Transfer of
-> Skeleton-Based Action Quality Assessment from Functional Movement Screening to Physical
-> Rehabilitation: Transfer Degradation and Low-Data Adaptation* (v1.1.0) [Computer software].
+> Skeleton-Based Action Quality Assessment in Physical Education and Rehabilitation: Transfer
+> Degradation and Low-Data Adaptation* (v1.2.0) [Computer software].
 > Zenodo, 2026. https://doi.org/10.5281/zenodo.25629844
 
 The concept DOI above (https://doi.org/10.5281/zenodo.25629844) always resolves to the newest
