@@ -1,10 +1,14 @@
 # -*- coding: utf-8 -*-
-"""零标注先导（TT 版）：长预算 FMS-front 的 20 个 checkpoint，整条 64 帧 vs
-相位切片（每次重复重采样 64 帧）聚合 vs 等分 5 段聚合，看零样本 ρ 是否改变。
-仅内部侦察，非正式结果。输出 ../results/v26_repeat_probe_tt.json
+"""补充材料 Table S21 的重复级敏感性检查（长预算 Temporal Transformer 版）。
+
+长预算 FMS-front 的 20 个 checkpoint（results/deep_long/long60），整条 64 帧 vs 相位切片
+（每次重复重采样 64 帧）聚合 vs 等分 5 段聚合。输出 results/v26_repeat_probe_tt.json，
+其中按 20 个 checkpoint 汇总；Table S21 使用的是其中 seeds 0-4（Table 5 的五个模型），
+数值由 code/v26_s21_stats.py 从归档的逐条预测重算。
+数据路径通过环境变量 KIMORE_ROOT 指定（默认 data/kimore/Kimore）。
 """
 from __future__ import annotations
-import json, sys, time, warnings
+import os, json, sys, time, warnings
 warnings.filterwarnings("ignore")
 from pathlib import Path
 import numpy as np
@@ -16,7 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import kimore_dataset as K
 from features import normalize_sequence
 
-KROOT = "F:/处女作/meta咖啡因/KIMORE/extracted/Kimore"
+KROOT = os.environ.get("KIMORE_ROOT", "data/kimore/Kimore")
 CKPT = Path(__file__).resolve().parent.parent / "results" / "deep_long" / "long60"
 CACHE = Path(__file__).resolve().parent.parent / "cache"
 OUT = Path(__file__).resolve().parent.parent / "results" / "v26_repeat_probe_tt.json"
@@ -127,6 +131,7 @@ def main():
         if s == 0: print("first ckpt done %.0fs" % (time.time()-t0))
     PW = np.stack(PW); PS = np.stack(PS); PR = np.stack(PR)
     np.savez(CACHE / "v26_tt_preds.npz", PW=PW, PS=PS, PR=PR, ok=ok, strict=strict, y=y)
+    np.savez(OUT.parent / "v26_repeat_probe_tt_preds.npz", PW=PW, PS=PS, PR=PR, ok=ok, strict=strict, y=y)
 
     def rho(P, sel, avg=True):
         if avg:

@@ -22,7 +22,7 @@ all splits are by participant.
 |---|---|
 | `code/` | Data curation, joint mapping, features, models, experiments E1–E6, statistics and figure/supplementary builders (see `code/README.md`) |
 | `splits/folds.json` | Realised subject-wise 5-fold × 5-seed partitions for FMS-front, FMS-side and KIMORE (held-out subjects per fold) |
-| `results/tables.json` | All aggregate numbers behind Tables 2–6, Figures 1–4 and the abstract (assembled by `code/summarize_results.py`); Tables 7–8 and Tables S1–S19 are assembled from the `results/v17_*.json` files below |
+| `results/tables.json` | All aggregate numbers behind Tables 2–6, Figures 1–4 and the abstract (assembled by `code/summarize_results.py`); Tables 7–8 and Tables S1–S20 are assembled from the result files below; Table S21 is in `results/v26_s21_stats.json` |
 | `results/formal_results.md` | Human-readable summary of the same results |
 | `results/stats_wilcoxon.json` | Paired Wilcoxon signed-rank tests + Holm correction over the 25 (seed, fold) Spearman values |
 | `results/e3_adapt_tt.json` | Few-shot adaptation results (regimes, k = 1/3/5, 20 draws, Temporal Transformer backbone) |
@@ -50,6 +50,10 @@ all splits are by participant.
 | `results/v20_e3_records.json`, `results/v20_e3_preds.npz` | Adaptation of the 20 long-budget source models (k = 1/3/5, 20 draws; for the deep regimes) |
 | `results/v20_boot.json`, `results/v20_paired.json`, `results/v20_holm_adapt.json` | Draw-level and subject-cluster intervals, paired k-shot contrasts, and Wilcoxon/Holm tests of the long-budget adaptation study (Table 8; Table S12) |
 | `results/v20_stats_wilcoxon.json` | E1 paired Wilcoxon + Holm comparisons with the long-budget Temporal Transformer out-of-fold predictions |
+| `code/v26_repeat_probe.py`, `code/v26_repeat_probe_tt.py` | Repetition-level sensitivity check (Table S21): automated phase segmentation of each KIMORE recording into single repetitions, each resampled to 64 frames and scored; controls are the whole recording and an equal five-way cut. Feature + HistGBR (5 seeds, deterministic) and the 20 long-budget Temporal Transformer checkpoints |
+| `results/v26_repeat_probe.json`, `results/v26_repeat_probe_tt.json` | As-run outputs of the two probes (the Temporal Transformer file summarises all 20 checkpoints) |
+| `results/v26_repeat_probe_histgb_preds.npz`, `results/v26_repeat_probe_tt_preds.npz`, `results/v26_repeat_probe_qc.npy` | Per-recording predictions (whole / phase-segmented / equal five-way) and the segmentation QC (segment count, length CV, coverage) behind Table S21 |
+| `code/v26_s21_stats.py`, `results/v26_s21_stats.json` | Deterministic recomputation of every number in Table S21 from the arrays above: cells, bootstrap intervals, paired differences, QC counts (seeds 0–4, the five models of Table 5) |
 
 Figures (Figure 1–4) are not stored here; `python code/make_figures_v17.py` regenerates the
 four figures of the reported manuscript at 600 dpi from the JSON files above (`code/make_figures.py`
@@ -194,6 +198,7 @@ folds (constant within a fold; no pool-across-folds aggregation).
 | Item-free transfer (Table 5) | In-domain 0.339 (FMS-front) / 0.646 (KIMORE); transfer −0.071 / −0.076 (FMS → KIMORE), +0.111 / +0.138 (KIMORE → FMS) |
 | Attribution agreement across domains | Primary HistGBR: ρ_attr = −0.147, J@5 = 0.25; Temporal Transformer control: ρ_attr = 0.319 ± 0.219 |
 | Occlusion profile agreement (Table S14) | Pooled 96-cell ρ = +0.277; joint-label permutation p = 0.27; cell-level permutation p = 0.006 |
+| Temporal aggregation check (Table S21, QC subset n = 260) | HistGBR −0.187 → −0.089 (Δ +0.098 [0.038, 0.164]); long-budget Temporal Transformer 0.010 → 0.015 (Δ +0.004 [−0.019, 0.027]) |
 
 ## Citation
 

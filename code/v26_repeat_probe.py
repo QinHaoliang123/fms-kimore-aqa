@@ -1,8 +1,13 @@
 # -*- coding: utf-8 -*-
-"""零标注先导：把 KIMORE 每条按相位切成单次重复，检验时间粒度是否解释零样本迁移失败。
-对照：整条 64 帧 / 相位切片聚合 / 随机等分 5 段聚合。仅内部侦察，非正式结果。
+"""补充材料 Table S21 的重复级敏感性检查（Feature + HistGBR 版）。
+
+每条 KIMORE 录像按检测到的运动相位切成单次重复，逐段重采样到 64 帧并用同一个模型打分，
+再取段均值；对照为整条 64 帧与等分 5 段。输出 results/v26_repeat_probe.json。
+Table S21 中报告的数值（含自助区间）由 code/v26_s21_stats.py 从归档的逐条预测重算；
+长预算 Temporal Transformer 的版本见 code/v26_repeat_probe_tt.py。
+数据路径通过环境变量 KIMORE_ROOT 指定（默认 data/kimore/Kimore）。
 """
-import sys, json, time, warnings
+import os, sys, json, time, warnings
 warnings.filterwarnings("ignore")
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -14,7 +19,10 @@ from sklearn.ensemble import HistGradientBoostingRegressor
 import kimore_dataset as K
 import features as F
 
-KROOT = "F:/处女作/meta咖啡因/KIMORE/extracted/Kimore"
+ROOT = Path(__file__).resolve().parent.parent
+CACHE = ROOT / "cache"
+RES = ROOT / "results"
+KROOT = os.environ.get("KIMORE_ROOT", "data/kimore/Kimore")
 SEEDS = list(range(5))
 T = 64
 
@@ -60,10 +68,10 @@ def feats(seq17):
 
 def main():
     t0 = time.time()
-    fms = np.load("../cache/fms_features_v1.npz", allow_pickle=True)
+    fms = np.load(CACHE / "fms_features_v1.npz", allow_pickle=True)
     m = fms["ok"] & (fms["view"] == "front")
     Xf = fms["X"][m].astype(np.float32); yf = fms["label"][m].astype(float)
-    km = np.load("../cache/kimore_features_v1.npz", allow_pickle=True)
+    km = np.load(CACHE / "kimore_features_v1.npz", allow_pickle=True)
     Xk = km["X"]; yk = km["label"].astype(float)
 
     recs, _, _ = K.build_index(KROOT)
@@ -170,9 +178,9 @@ def main():
     pw = Pk.mean(axis=0)
     pp = np.array([pred(feat_seg[i]).mean(axis=1).mean() if feat_seg[i] is not None else np.nan for i in range(len(recs))])
     prr = np.array([pred(feat_rand5[i]).mean(axis=1).mean() if feat_rand5[i] is not None else np.nan for i in range(len(recs))])
-    np.savez("../cache/v26_histgb_preds.npz", pw=pw, pp=pp, pr=prr, y=yk, ok=ok, strict=strict)
-    Path("../results/v26_repeat_probe.json").write_text(json.dumps(res, ensure_ascii=False, indent=1, default=float), encoding="utf-8")
-    np.save("../cache/v26_phase_R.npy", np.stack([Rarr, cvar, cov], axis=1))
+    np.savez(RES / "v26_repeat_probe_histgb_preds.npz", pw=pw, pp=pp, pr=prr, y=yk, ok=ok, strict=strict)
+    (RES / "v26_repeat_probe.json").write_text(json.dumps(res, ensure_ascii=False, indent=1, default=float), encoding="utf-8")
+    np.save(RES / "v26_repeat_probe_qc.npy", np.stack([Rarr, cvar, cov], axis=1))
 
 
 if __name__ == "__main__":

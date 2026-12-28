@@ -13,6 +13,7 @@ results/*.npz
 !results/e6_attr_histgb.npz
 !results/oof_e1_*_histgb.npz
 !results/v20_*.npz
+!results/v26_repeat_probe_*.npz
 *.log
 *.docx
 *.pdf

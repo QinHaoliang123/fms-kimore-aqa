@@ -37,7 +37,10 @@ the raw datasets only through the paths documented in the top-level `README.md`
 | `run_joint_layout_sens.py`, `run_sens12.py` | Joint-layout ablation (17 vs 12 joints) |
 | `stats_compare.py` | Paired Wilcoxon signed-rank tests with Holm correction |
 | `summarize_results.py` | Assembles `results/tables.json` and `results/formal_results.md` |
-| `make_figures.py`, `make_supplementary.py` | Figures and supplementary tables of the earlier drafts (kept for reference; the reported Tables S1–S19 are assembled from the result JSONs above) |
+| `run_deep_long.py` | Long-budget Temporal Transformer control (64 frames, 60 epochs, augmentation): in-domain 5-fold runs, zero-shot source runs and the 20 full-source checkpoints `results/deep_long/long60/ckpt_tt_fms_front_s0..s19.pt` (Table 5) |
+| `v26_repeat_probe.py`, `v26_repeat_probe_tt.py` | Repetition-level sensitivity check (Table S21): automated phase segmentation of each KIMORE recording into single repetitions, scored whole, segmented and equal five-way; HistGBR and the 20 long-budget checkpoints (`KIMORE_ROOT` selects the KIMORE root, `CACHE`/`results` are taken from the repository root) |
+| `v26_s21_stats.py` | Recomputes every number in Table S21 from the archived prediction arrays (cells, bootstrap intervals, paired differences, QC counts); writes `results/v26_s21_stats.json` |
+| `make_figures.py`, `make_supplementary.py` | Figures and supplementary tables of the earlier drafts (kept for reference; the reported Tables S1–S20 are assembled from the result JSONs above) |
 | `fetch_kimore_kaggle.py` | Helper to download the public Kaggle KIMORE mirror |
 
 Protocol constants for the deep runs (14 epochs, patience 4, batch 64, 15 % inner
