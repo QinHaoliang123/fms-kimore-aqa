@@ -1,4 +1,4 @@
-cff-version: 1.3.0
+cff-version: 1.4.0
 message: "If you use this code, the split manifests or the result tables, please cite the manuscript and this repository."
 type: software
 title: "Code, split manifests and result tables for: Cross-Dataset Transfer of Skeleton-Based Action Quality Assessment in Physical Education and Rehabilitation: Transfer Degradation and the Limits of Low-Data Adaptation"
@@ -10,7 +10,7 @@ authors:
   - family-names: Chen
     given-names: Li
     affiliation: "College of Physical Education and Health, Wenzhou University, Wenzhou, Zhejiang, China"
-version: 1.3.0
+version: 1.4.0
 date-released: 2026-12-28
 doi: 10.5281/zenodo.25629844
 identifiers:

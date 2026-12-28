@@ -1,0 +1,1 @@
+{"kind": "e3src", "tag": "long60", "model": "tt", "source": "fms_front", "seed": 7, "epochs": 60, "lr": 0.001, "aug": true, "T": 64, "src_rho": 0.4351317076992203, "train_rho": 0.4351317076992203, "n_train": 1811, "steps": 1740, "secs": 412.0}

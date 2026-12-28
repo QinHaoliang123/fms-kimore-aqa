@@ -43,7 +43,13 @@ all splits are by participant.
 | `results/v17_healthy_ci.json` | Subject-cluster interval of the healthy-adults-only transfer check (Table S16) |
 | `results/v17_joint25.json`, `results/v17_joint25_ci.json`, `results/v17_joint25_indomain_full.json`, `results/v17_joint25_oof_*.npz` | Native 25-joint layout: in-domain replication (Table S6) and cross-dataset transfer with intervals (Table S9); the FMS 25-joint features are rebuilt by `code/build_fms25_cache.py` |
 | `results/v19_holm_adapt.json` | Wilcoxon signed-rank tests of the twelve paired adaptation comparisons (regime vs. no adaptation, same draw), raw and Holm-adjusted (`code/v19_holm.py`; Section 3.4) |
-| `results/v19_uda.json`, `results/v19_uda_tune.json` | Label-free alignment baselines on the 184-dimensional feature vector — per-domain standardisation and CORAL — with the cached source-side tunings (`code/v19_uda.py`; Table 9) |
+| `results/v19_uda.json`, `results/v19_uda_tune.json` | Label-free alignment baselines on the 184-dimensional feature vector — per-domain standardisation and CORAL — with the cached source-side tunings (`code/v19_uda.py`; Table 10) |
+| `results/deep_long/long60/` | Long-budget Temporal Transformer control (64 frames, 60 epochs, augmentation; no early stopping): 25 × 5-fold in-domain runs per dataset, 15 zero-shot source runs, and 20 full-source checkpoints `ckpt_tt_fms_front_s0..s19.pt` (`code/run_deep_long.py`; Table 5) |
+| `results/v20_long_control.json` | Summary of the long-budget in-domain and zero-shot runs (Table 5) |
+| `results/v20_e1_summary.json`, `results/v20_oof_e1_*_tt.npz` | Full in-domain metric set and out-of-fold predictions of the long-budget control (Tables 2–3; Table S5) |
+| `results/v20_e3_records.json`, `results/v20_e3_preds.npz` | Adaptation of the 20 long-budget source models (k = 1/3/5, 20 draws; for the deep regimes) |
+| `results/v20_boot.json`, `results/v20_paired.json`, `results/v20_holm_adapt.json` | Draw-level and subject-cluster intervals, paired k-shot contrasts, and Wilcoxon/Holm tests of the long-budget adaptation study (Table 8; Table S12) |
+| `results/v20_stats_wilcoxon.json` | E1 paired Wilcoxon + Holm comparisons with the long-budget Temporal Transformer out-of-fold predictions |
 
 Figures (Figure 1–4) are not stored here; `python code/make_figures_v17.py` regenerates the
 four figures of the reported manuscript at 600 dpi from the JSON files above (`code/make_figures.py`
@@ -122,6 +128,18 @@ python code/v17_joint25.py --stage all --workers 7 # -> results/v17_joint25.json
 python code/v17_joint25_ci.py                      # -> results/v17_joint25_ci.json
 python code/make_figures_v17.py                    # -> draft/figures/fig1-4.png  (the four figures of the reported manuscript)
 
+# 4e. Added analyses of the v0.20 revision (repository v1.4.0)
+python code/run_deep_long.py e1 --models tt --seeds 0,1,2,3,4 --workers 4 --threads 2 --epochs 60 --tag long60
+python code/run_deep_long.py e2 --models tt --sources fms_front,fms_side,kimore --seeds 0,1,2,3,4 --workers 4 --threads 2 --epochs 60 --tag long60
+python code/run_deep_long.py e3src --models tt --sources fms_front --seeds 5,6,7,8,9,10,11,12,13,14,15,16,17,18,19 --workers 4 --threads 2 --epochs 60 --tag long60
+python code/v20_e3_long.py --stage deep --workers 5        # -> results/v20_e3_preds.npz, v20_e3_records.json
+python code/v20_boot.py                                    # -> results/v20_boot.json
+python code/v20_holm.py                                    # -> results/v20_holm_adapt.json
+python code/v20_paired.py                                  # -> results/v20_paired.json
+python code/v20_long_control.py                            # -> results/v20_long_control.json
+python code/v20_e1_metrics.py                              # -> results/v20_e1_summary.json, v20_oof_e1_*_tt.npz
+OOF_E1_DIR=<path to v0.19 oof_e1_*.npz> python code/v20_stats_compare.py   # -> results/v20_stats_wilcoxon.json
+
 # 4d. Added analyses of the v0.19 revision (repository v1.3.0)
 python code/v19_holm.py                            # -> results/v19_holm_adapt.json (paired Wilcoxon + Holm over the 12 adaptation contrasts)
 python code/v19_uda.py                             # -> results/v19_uda.json, v19_uda_tune.json (label-free per-domain standardisation and CORAL baselines)
@@ -166,11 +184,11 @@ folds (constant within a fold; no pool-across-folds aggregation).
 | Setting | Result |
 |---|---|
 | In-domain best (Feature+HistGBR) | FMS-front ρ = 0.362 (AUROC 0.740); KIMORE ρ = 0.680 (AUROC 0.889) |
-| Deep backbones in-domain | Temporal Transformer 0.085 (FMS) / 0.253 (KIMORE); SkeletonGCN and ST-GCN++ weaker |
+| Deep backbones in-domain | Temporal Transformer (long-budget control) 0.216 (FMS) / 0.649 (KIMORE); SkeletonGCN and ST-GCN++ remain short-budget controls (0.063–0.123) |
 | Zero-shot cross-dataset (HistGBR) | FMS→KIMORE ρ = −0.123 (AUROC 0.467); KIMORE→FMS ρ = −0.057 (AUROC 0.494) |
-| Few-shot adaptation, k = 5 (Temporal Transformer, 20 draws) | No adaptation 0.115; linear probe (65 parameters) 0.222; full fine-tuning 0.231; in-domain level of the backbone 0.253 |
+| Few-shot adaptation, k = 5 (long-budget Temporal Transformer, 20 draws) | No adaptation −0.041; linear probe (65 parameters) 0.273; full fine-tuning 0.331; in-domain level of the backbone 0.649; all twelve regime–k contrasts Holm-significant |
 | k-shot HistGBR reference (20 draws) | ρ = 0.017 / 0.146 / 0.264 for k = 1 / 3 / 5 (same participants as E3) |
-| Deep backbones in-sample fit (Table S2) | Training-subset ρ 0.09–0.34 across the six backbone–dataset cells |
+| Deep backbones in-sample fit (Table S2) | Short-budget training-subset ρ 0.09–0.34 across the six backbone–dataset cells; long-budget Temporal Transformer 0.462 (FMS) / 0.795 (KIMORE) |
 | Native 25-joint layout, in-domain (Table S6) | KIMORE Ridge 0.599, HistGBR 0.653 (vs. 0.608 / 0.680 on the 17-joint layout); FMS-front / FMS-side HistGBR 0.313 / 0.238 (vs. 0.362 / 0.262) |
 | Native 25-joint layout, transfer (Table S9) | Every cross-dataset cell of the primary model within 0.06 ρ of zero; within-FMS views +0.169 / +0.142 |
 | Item-free transfer (Table 5) | In-domain 0.339 (FMS-front) / 0.646 (KIMORE); transfer −0.071 / −0.076 (FMS → KIMORE), +0.111 / +0.138 (KIMORE → FMS) |
@@ -184,7 +202,7 @@ archived release:
 
 > Qin, H.; Chen, L. *Code, split manifests and result tables for: Cross-Dataset Transfer of
 > Skeleton-Based Action Quality Assessment in Physical Education and Rehabilitation: Transfer
-> Degradation and the Limits of Low-Data Adaptation* (v1.3.0) [Computer software].
+> Degradation and the Limits of Low-Data Adaptation* (v1.4.0) [Computer software].
 > Zenodo, 2026. https://doi.org/10.5281/zenodo.25629844
 
 The concept DOI above (https://doi.org/10.5281/zenodo.25629844) always resolves to the newest
