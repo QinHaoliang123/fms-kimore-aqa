@@ -1,5 +1,5 @@
 {
-  "title": "Code, split manifests and result tables for: Cross-Dataset Transfer of Skeleton-Based Action Quality Assessment from Functional Movement Screening to Physical Rehabilitation: Transfer Degradation and Low-Data Adaptation",
+  "title": "Code, split manifests and result tables for: Cross-Dataset Transfer of Skeleton-Based Action Quality Assessment in Physical Education and Rehabilitation: Transfer Degradation and the Limits of Low-Data Adaptation",
   "description": "Reference implementation (data curation, joint mapping, features, tabular and deep baselines, 20-draw few-shot adaptation with paired bootstrap intervals, occlusion attribution, training-set fit diagnostics and a native 25-joint KIMORE control), participant-wise split manifests and aggregate result tables behind the manuscript. Both source datasets (FMS; KIMORE) are public and are not redistributed here. Code and result files are under the MIT License.",
   "creators": [
     {
@@ -14,7 +14,7 @@
   ],
   "access_right": "open",
   "license": "MIT",
-  "version": "1.1.0",
+  "version": "1.3.0",
   "language": "eng",
   "keywords": [
     "action quality assessment",

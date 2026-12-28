@@ -5,7 +5,7 @@
 Code, split manifests and aggregate result tables for the manuscript:
 
 > **Cross-Dataset Transfer of Skeleton-Based Action Quality Assessment in Physical Education and
-> Rehabilitation: Transfer Degradation and Low-Data Adaptation**
+> Rehabilitation: Transfer Degradation and the Limits of Low-Data Adaptation**
 > Haoliang Qin (ORCID 0009-0001-8264-4824), Li Chen (corresponding author)
 > College of Physical Education and Health, Wenzhou University, Wenzhou, Zhejiang, China
 
@@ -42,6 +42,8 @@ all splits are by participant.
 | `results/v17_misc.json` | Occlusion 96-cell correlation and permutation tests (Table S14), QWK binning (Table S4), exercise/family correlation and duration facts (Table S19) |
 | `results/v17_healthy_ci.json` | Subject-cluster interval of the healthy-adults-only transfer check (Table S16) |
 | `results/v17_joint25.json`, `results/v17_joint25_ci.json`, `results/v17_joint25_indomain_full.json`, `results/v17_joint25_oof_*.npz` | Native 25-joint layout: in-domain replication (Table S6) and cross-dataset transfer with intervals (Table S9); the FMS 25-joint features are rebuilt by `code/build_fms25_cache.py` |
+| `results/v19_holm_adapt.json` | Wilcoxon signed-rank tests of the twelve paired adaptation comparisons (regime vs. no adaptation, same draw), raw and Holm-adjusted (`code/v19_holm.py`; Section 3.4) |
+| `results/v19_uda.json`, `results/v19_uda_tune.json` | Label-free alignment baselines on the 184-dimensional feature vector — per-domain standardisation and CORAL — with the cached source-side tunings (`code/v19_uda.py`; Table 9) |
 
 Figures (Figure 1–4) are not stored here; `python code/make_figures_v17.py` regenerates the
 four figures of the reported manuscript at 600 dpi from the JSON files above (`code/make_figures.py`
@@ -120,6 +122,10 @@ python code/v17_joint25.py --stage all --workers 7 # -> results/v17_joint25.json
 python code/v17_joint25_ci.py                      # -> results/v17_joint25_ci.json
 python code/make_figures_v17.py                    # -> draft/figures/fig1-4.png  (the four figures of the reported manuscript)
 
+# 4d. Added analyses of the v0.19 revision (repository v1.3.0)
+python code/v19_holm.py                            # -> results/v19_holm_adapt.json (paired Wilcoxon + Holm over the 12 adaptation contrasts)
+python code/v19_uda.py                             # -> results/v19_uda.json, v19_uda_tune.json (label-free per-domain standardisation and CORAL baselines)
+
 # 5. E6 — occlusion attribution (primary HistGBR; deep control Temporal Transformer)
 python code/run_e6_attr_histgb.py --workers 5
 python code/run_e6_attr.py --model tt --workers 5
@@ -178,7 +184,7 @@ archived release:
 
 > Qin, H.; Chen, L. *Code, split manifests and result tables for: Cross-Dataset Transfer of
 > Skeleton-Based Action Quality Assessment in Physical Education and Rehabilitation: Transfer
-> Degradation and Low-Data Adaptation* (v1.2.0) [Computer software].
+> Degradation and the Limits of Low-Data Adaptation* (v1.3.0) [Computer software].
 > Zenodo, 2026. https://doi.org/10.5281/zenodo.25629844
 
 The concept DOI above (https://doi.org/10.5281/zenodo.25629844) always resolves to the newest
