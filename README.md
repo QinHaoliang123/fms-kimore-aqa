@@ -22,7 +22,7 @@ all splits are by participant.
 |---|---|
 | `code/` | Data curation, joint mapping, features, models, experiments E1–E6, statistics and figure/supplementary builders (see `code/README.md`) |
 | `splits/folds.json` | Realised subject-wise 5-fold × 5-seed partitions for FMS-front, FMS-side and KIMORE (held-out subjects per fold) |
-| `results/tables.json` | All aggregate numbers behind Tables 2–6, Figures 1–4 and the abstract (assembled by `code/summarize_results.py`); Tables 7–8 and Tables S1–S20 are assembled from the result files below; Table S21 is in `results/v26_s21_stats.json` |
+| `results/tables.json` | All aggregate numbers behind Tables 2–6, Figures 1–4 and the abstract (assembled by `code/summarize_results.py`); Tables 7–8 and Tables S1–S20 are assembled from the result files below; Table S21 is in `results/v26_s21_stats.json`; Figure 5 is drawn from `results/v29_forest_arrays.npz` (`results/v29_factor_forest.json`) |
 | `results/formal_results.md` | Human-readable summary of the same results |
 | `results/stats_wilcoxon.json` | Paired Wilcoxon signed-rank tests + Holm correction over the 25 (seed, fold) Spearman values |
 | `results/e3_adapt_tt.json` | Few-shot adaptation results (regimes, k = 1/3/5, 20 draws, Temporal Transformer backbone) |
@@ -32,7 +32,7 @@ all splits are by participant.
 | `results/kimore25_e1.json` | KIMORE native 25-joint layout control, Ridge / HistGBR (part of Table S6) |
 | `results/k5_histgb.json` | k-shot HistGBR reference fitted on the same 20 draws |
 | `results/e6_attr_histgb.json`, `results/e6_attr_tt.json` | Joint-occlusion and temporal-phase attribution results (primary model / deep control) |
-| `results/joint_layout_sens.json` | Joint-layout ablation (17 vs 12 joints) |
+| `results/joint_layout_sens.json` | Joint-layout ablation (17 vs 12 joints) under the fixed-hyperparameter protocol with the raw-rating target (Table 7 row; corrected in the v0.29 revision, `code/run_joint_layout_sens.py`) |
 | `results/v17_itemfree.json`, `results/v17_itemfree_ci.json` | Item-free transfer of the primary model and its subject-level bootstrap intervals (Table 5; Table S17) |
 | `results/v17_featvars.json` | Feature-representation variants of the primary model (Table 8; Table S18) |
 | `results/v17_sensor_diag.json`, `results/v17_diag_fms.json`, `results/v17_diag_kimore.json` | Skeleton signal diagnostics and recording-length summaries (Table S19; Section 2.2) |
@@ -54,6 +54,8 @@ all splits are by participant.
 | `results/v26_repeat_probe.json`, `results/v26_repeat_probe_tt.json` | As-run outputs of the two probes (the Temporal Transformer file summarises all 20 checkpoints) |
 | `results/v26_repeat_probe_histgb_preds.npz`, `results/v26_repeat_probe_tt_preds.npz`, `results/v26_repeat_probe_qc.npy` | Per-recording predictions (whole / phase-segmented / equal five-way) and the segmentation QC (segment count, length CV, coverage) behind Table S21 |
 | `code/v26_s21_stats.py`, `results/v26_s21_stats.json` | Deterministic recomputation of every number in Table S21 from the arrays above: cells, bootstrap intervals, paired differences, QC counts (seeds 0–4, the five models of Table 5) |
+| `code/v29_forest_preds.py`, `results/v29_forest_arrays.npz` | Prediction arrays behind Figure 5: re-fits the Table 9 feature variants, the Table 7 joint-layout rows (HistGBR), the Table 10 alignment baselines and the Table 6 item-centred models under the published protocols, asserts each re-fit against the published aggregate values, and archives the 39 arrays used by the forest plot |
+| `code/v29_factor_forest.py`, `results/v29_factor_forest.json` | Figure 5: per-row in-domain and zero-shot Spearman ρ with 95% participant-cluster bootstrap intervals (5,000 resamples, seed 0); writes `draft/figures/fig5.png` and the JSON with every point, interval and n |
 
 Figures (Figure 1–4) are not stored here; `python code/make_figures_v17.py` regenerates the
 four figures of the reported manuscript at 600 dpi from the JSON files above (`code/make_figures.py`
@@ -148,6 +150,11 @@ OOF_E1_DIR=<path to v0.19 oof_e1_*.npz> python code/v20_stats_compare.py   # -> 
 python code/v19_holm.py                            # -> results/v19_holm_adapt.json (paired Wilcoxon + Holm over the 12 adaptation contrasts)
 python code/v19_uda.py                             # -> results/v19_uda.json, v19_uda_tune.json (label-free per-domain standardisation and CORAL baselines)
 
+# 4f. Added analysis of the v0.29 revision (Figure 5; repository v1.4.1+)
+python code/run_joint_layout_sens.py              # -> results/joint_layout_sens.json (raw-rating target; Table 7 row, 17 vs 12 joints)
+python code/v29_forest_preds.py                   # -> results/v29_forest_arrays.npz (needs the feature caches and the archived OOF arrays)
+python code/v29_factor_forest.py                  # -> results/v29_factor_forest.json, draft/figures/fig5.png
+
 # 5. E6 — occlusion attribution (primary HistGBR; deep control Temporal Transformer)
 python code/run_e6_attr_histgb.py --workers 5
 python code/run_e6_attr.py --model tt --workers 5
@@ -199,6 +206,7 @@ folds (constant within a fold; no pool-across-folds aggregation).
 | Attribution agreement across domains | Primary HistGBR: ρ_attr = −0.147, J@5 = 0.25; Temporal Transformer control: ρ_attr = 0.319 ± 0.219 |
 | Occlusion profile agreement (Table S14) | Pooled 96-cell ρ = +0.277; joint-label permutation p = 0.27; cell-level permutation p = 0.006 |
 | Temporal aggregation check (Table S21, QC subset n = 260) | HistGBR −0.187 → −0.089 (Δ +0.098 [0.038, 0.164]); long-budget Temporal Transformer 0.010 → 0.015 (Δ +0.004 [−0.019, 0.027]) |
+| Factor forest (Figure 5, 20 rows) | In-domain ρ 0.287–0.749; zero-shot −0.307 to +0.109; no zero-shot interval wholly above zero, eight wholly below; joint layout 17 → 12 joints: 0.354 / −0.122 → 0.324 / +0.025 |
 
 ## Citation
 
@@ -207,7 +215,7 @@ archived release:
 
 > Qin, H.; Chen, L. *Code, split manifests and result tables for: Cross-Dataset Transfer of
 > Skeleton-Based Action Quality Assessment in Physical Education and Rehabilitation: Transfer
-> Degradation and the Limits of Low-Data Adaptation* (v1.4.0) [Computer software].
+> Degradation and the Limits of Low-Data Adaptation* (v1.4.1) [Computer software].
 > Zenodo, 2026. https://doi.org/10.5281/zenodo.25629844
 
 The concept DOI above (https://doi.org/10.5281/zenodo.25629844) always resolves to the newest

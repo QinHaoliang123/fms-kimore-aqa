@@ -14,6 +14,7 @@ results/*.npz
 !results/oof_e1_*_histgb.npz
 !results/v20_*.npz
 !results/v26_repeat_probe_*.npz
+!results/v29_forest_arrays.npz
 *.log
 *.docx
 *.pdf

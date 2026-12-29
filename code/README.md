@@ -34,12 +34,14 @@ the raw datasets only through the paths documented in the top-level `README.md`
 | `v17_misc.py` | Occlusion 96-cell tests (Table S14), QWK binning (Table S4), exercise/family correlation and duration facts (Table S19) |
 | `make_figures_v17.py` | Figures 1–4 of the reported manuscript (600 dpi) |
 | `run_e6_attr_histgb.py`, `run_e6_attr.py` | E6 joint-occlusion and temporal-phase attribution for HistGBR (primary) and deep backbones (control) |
-| `run_joint_layout_sens.py`, `run_sens12.py` | Joint-layout ablation (17 vs 12 joints) |
+| `run_joint_layout_sens.py`, `run_sens12.py` | Joint-layout ablation (17 vs 12 joints; raw-rating target under the fixed-hyperparameter protocol of Table 9; results/joint_layout_sens.json backs the Table 7 row) |
 | `stats_compare.py` | Paired Wilcoxon signed-rank tests with Holm correction |
 | `summarize_results.py` | Assembles `results/tables.json` and `results/formal_results.md` |
 | `run_deep_long.py` | Long-budget Temporal Transformer control (64 frames, 60 epochs, augmentation): in-domain 5-fold runs, zero-shot source runs and the 20 full-source checkpoints `results/deep_long/long60/ckpt_tt_fms_front_s0..s19.pt` (Table 5) |
 | `v26_repeat_probe.py`, `v26_repeat_probe_tt.py` | Repetition-level sensitivity check (Table S21): automated phase segmentation of each KIMORE recording into single repetitions, scored whole, segmented and equal five-way; HistGBR and the 20 long-budget checkpoints (`KIMORE_ROOT` selects the KIMORE root, `CACHE`/`results` are taken from the repository root) |
 | `v26_s21_stats.py` | Recomputes every number in Table S21 from the archived prediction arrays (cells, bootstrap intervals, paired differences, QC counts); writes `results/v26_s21_stats.json` |
+| `v29_forest_preds.py` | Figure 5 inputs: re-fits the Table 9 feature variants, the Table 7 joint-layout rows (HistGBR), the Table 10 alignment baselines and the Table 6 item-centred models under the published protocols, asserts each re-fit against the published aggregate values, and archives every prediction array in `results/v29_forest_arrays.npz` |
+| `v29_factor_forest.py` | Figure 5: per-row in-domain and zero-shot Spearman ρ with 95% participant-cluster bootstrap intervals (5,000 resamples, seed 0); writes `results/v29_factor_forest.json` and `draft/figures/fig5.png` |
 | `make_figures.py`, `make_supplementary.py` | Figures and supplementary tables of the earlier drafts (kept for reference; the reported Tables S1–S20 are assembled from the result JSONs above) |
 | `fetch_kimore_kaggle.py` | Helper to download the public Kaggle KIMORE mirror |
 
