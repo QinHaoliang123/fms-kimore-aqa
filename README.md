@@ -202,11 +202,12 @@ folds (constant within a fold; no pool-across-folds aggregation).
 | Setting | Result |
 |---|---|
 | In-domain best (Feature+HistGBR) | FMS-front ρ = 0.362 (AUROC 0.740); KIMORE ρ = 0.680 (AUROC 0.889) |
-| Deep backbones in-domain | Temporal Transformer (long-budget control) 0.216 (FMS) / 0.649 (KIMORE); SkeletonGCN and ST-GCN++ remain short-budget controls (0.063–0.123) |
+| Deep backbones in-domain (long-budget control, Table 5) | SkeletonGCN 0.267 (FMS-front) / 0.389 (KIMORE); ST-GCN++ 0.273 / 0.395; Temporal Transformer 0.216 / 0.649; the short-budget values of the two graph networks (0.063–0.123) are retained in Supplementary Table S25 |
+| Deep backbones zero-shot (long-budget control, Table 5) | 18 cells, per-seed means −0.048 to 0.226 (largest: SkeletonGCN FMS-front → KIMORE); with the five seeds averaged the participant-cluster interval lies wholly above zero in 10 cells and wholly below zero in 1 (ST-GCN++ KIMORE → FMS-side, −0.079) |
 | Zero-shot cross-dataset (HistGBR) | FMS→KIMORE ρ = −0.123 (AUROC 0.467); KIMORE→FMS ρ = −0.057 (AUROC 0.494) |
 | Few-shot adaptation, k = 5 (long-budget Temporal Transformer, 20 draws) | No adaptation −0.041; linear probe (65 parameters) 0.273; full fine-tuning 0.331; in-domain level of the backbone 0.649; all twelve regime–k contrasts Holm-significant |
 | k-shot HistGBR reference (20 draws) | ρ = 0.017 / 0.146 / 0.264 for k = 1 / 3 / 5 (same participants as E3) |
-| Deep backbones in-sample fit (Table S2) | Short-budget training-subset ρ 0.09–0.34 across the six backbone–dataset cells; long-budget Temporal Transformer 0.462 (FMS) / 0.795 (KIMORE) |
+| Deep backbones in-sample fit (Table S2) | Short-budget training-subset ρ 0.09–0.34 across the six backbone–dataset cells; long-budget SkeletonGCN 0.394 (FMS-front) / 0.509 (KIMORE), ST-GCN++ 0.511 / 0.584, Temporal Transformer 0.462 / 0.795 |
 | Native 25-joint layout, in-domain (Table S6) | KIMORE Ridge 0.599, HistGBR 0.653 (vs. 0.608 / 0.680 on the 17-joint layout); FMS-front / FMS-side HistGBR 0.313 / 0.238 (vs. 0.362 / 0.262) |
 | Native 25-joint layout, transfer (Table S9) | Every cross-dataset cell of the primary model within 0.07 ρ of its 17-joint counterpart (largest absolute value 0.169); within-FMS views +0.169 / +0.142 |
 | Item-free transfer (Table 5) | In-domain 0.339 (FMS-front) / 0.646 (KIMORE); transfer −0.071 / −0.076 (FMS → KIMORE), +0.111 / +0.138 (KIMORE → FMS) |
@@ -222,12 +223,13 @@ archived release:
 
 > Qin, H.; Chen, L. *Code, split manifests and result tables for: Cross-Dataset Transfer of
 > Skeleton-Based Action Quality Assessment in Physical Education and Rehabilitation: Transfer
-> Degradation and the Limits of Low-Data Adaptation* (v1.4.1) [Computer software].
+> Degradation and the Limits of Low-Data Adaptation* (v1.5.0) [Computer software].
 > Zenodo, 2026. https://doi.org/10.5281/zenodo.25629844
 
 The concept DOI above (https://doi.org/10.5281/zenodo.25629844) always resolves to the newest
 archived version; release `v1.0.0` is also archived under its version DOI
-https://doi.org/10.5281/zenodo.25629845. Machine-readable citation metadata are in `CITATION.cff`.
+https://doi.org/10.5281/zenodo.25629845, and release `v1.5.0` under its version DOI
+https://doi.org/10.5281/zenodo.25745950. Machine-readable citation metadata are in `CITATION.cff`.
 
 ## License and contact
 
