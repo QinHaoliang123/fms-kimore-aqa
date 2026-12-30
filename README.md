@@ -44,7 +44,7 @@ all splits are by participant.
 | `results/v17_joint25.json`, `results/v17_joint25_ci.json`, `results/v17_joint25_indomain_full.json`, `results/v17_joint25_oof_*.npz` | Native 25-joint layout: in-domain replication (Table S6) and cross-dataset transfer with intervals (Table S9); the FMS 25-joint features are rebuilt by `code/build_fms25_cache.py` |
 | `results/v19_holm_adapt.json` | Wilcoxon signed-rank tests of the twelve paired adaptation comparisons (regime vs. no adaptation, same draw), raw and Holm-adjusted (`code/v19_holm.py`; Section 3.4) |
 | `results/v19_uda.json`, `results/v19_uda_tune.json` | Label-free alignment baselines on the 184-dimensional feature vector — per-domain standardisation and CORAL — with the cached source-side tunings (`code/v19_uda.py`; Table 10) |
-| `results/deep_long/long60/` | Long-budget Temporal Transformer control (64 frames, 60 epochs, augmentation; no early stopping): 25 × 5-fold in-domain runs per dataset, 15 zero-shot source runs, and 20 full-source checkpoints `ckpt_tt_fms_front_s0..s19.pt` (`code/run_deep_long.py`; Table 5) |
+| `results/deep_long/long60/` | Long-budget deep controls (64 frames, 60 epochs, augmentation; no early stopping; `code/run_deep_long.py`; Table 5): the Temporal Transformer (`tt`: 25 × 5-fold in-domain runs per dataset, 15 zero-shot source runs, 20 full-source checkpoints `ckpt_tt_fms_front_s0..s19.pt`) and, from repository v1.5.0, SkeletonGCN and ST-GCN++ (`skelgcn`, `stgcnpp`: the same 25 + 15 runs and 15 full-source checkpoints each, `ckpt_skelgcn_*`, `ckpt_stgcnpp_*`) |
 | `results/v20_long_control.json` | Summary of the long-budget in-domain and zero-shot runs (Table 5) |
 | `results/v20_e1_summary.json`, `results/v20_oof_e1_*_tt.npz` | Full in-domain metric set and out-of-fold predictions of the long-budget control (Tables 2–3; Table S5) |
 | `results/v20_e3_records.json`, `results/v20_e3_preds.npz` | Adaptation of the 20 long-budget source models (k = 1/3/5, 20 draws; for the deep regimes) |
@@ -56,6 +56,7 @@ all splits are by participant.
 | `code/v26_s21_stats.py`, `results/v26_s21_stats.json` | Deterministic recomputation of every number in Table S21 from the arrays above: cells, bootstrap intervals, paired differences, QC counts (seeds 0–4, the five models of Table 5) |
 | `code/v29_forest_preds.py`, `results/v29_forest_arrays.npz` | Prediction arrays behind Figure 5: re-fits the Table 9 feature variants, the Table 7 joint-layout rows (HistGBR), the Table 10 alignment baselines and the Table 6 item-centred models under the published protocols, asserts each re-fit against the published aggregate values, and archives the 39 arrays used by the forest plot |
 | `code/v29_factor_forest.py`, `results/v29_factor_forest.json` | Figure 5: per-row in-domain and zero-shot Spearman ρ with 95% participant-cluster bootstrap intervals (5,000 resamples, seed 0); writes `draft/figures/fig5.png` and the JSON with every point, interval and n |
+| `code/v29_long_control_gcn.py`, `code/v29_boot_gcn.py`, `results/v29_deep_long_gcn.json`, `results/v29_deep_long_gcn_boot.json` | Long-budget control for SkeletonGCN and ST-GCN++ (repository v1.5.0): in-domain (5 seeds × 5 folds), short-budget and zero-shot cells of all three backbones with partial item-controlled correlations, and participant-cluster bootstrap intervals (5,000 resamples) of the seed-averaged zero-shot cells; source of the graph-network rows of Tables 2–3 and of the zero-shot rows of Table 5 |
 
 Figures (Figure 1–4) are not stored here; `python code/make_figures_v17.py` regenerates the
 four figures of the reported manuscript at 600 dpi from the JSON files above (`code/make_figures.py`
@@ -150,6 +151,12 @@ OOF_E1_DIR=<path to v0.19 oof_e1_*.npz> python code/v20_stats_compare.py   # -> 
 python code/v19_holm.py                            # -> results/v19_holm_adapt.json (paired Wilcoxon + Holm over the 12 adaptation contrasts)
 python code/v19_uda.py                             # -> results/v19_uda.json, v19_uda_tune.json (label-free per-domain standardisation and CORAL baselines)
 
+# 4g. Long-budget control for the two graph backbones (repository v1.5.0)
+python code/run_deep_long.py e1 --models skelgcn,stgcnpp --seeds 0,1,2,3,4 --workers 4 --threads 2 --epochs 60 --tag long60
+python code/run_deep_long.py e2 --models skelgcn,stgcnpp --sources fms_front,fms_side,kimore --seeds 0,1,2,3,4 --workers 4 --threads 2 --epochs 60 --tag long60
+python code/v29_long_control_gcn.py               # -> results/v29_deep_long_gcn.json
+python code/v29_boot_gcn.py                       # -> results/v29_deep_long_gcn_boot.json (5,000-resample participant-cluster bootstrap of the seed-averaged zero-shot cells)
+
 # 4f. Added analysis of the v0.29 revision (Figure 5; repository v1.4.1+)
 python code/run_joint_layout_sens.py              # -> results/joint_layout_sens.json (raw-rating target; Table 7 row, 17 vs 12 joints)
 python code/v29_forest_preds.py                   # -> results/v29_forest_arrays.npz (needs the feature caches and the archived OOF arrays)
@@ -201,7 +208,7 @@ folds (constant within a fold; no pool-across-folds aggregation).
 | k-shot HistGBR reference (20 draws) | ρ = 0.017 / 0.146 / 0.264 for k = 1 / 3 / 5 (same participants as E3) |
 | Deep backbones in-sample fit (Table S2) | Short-budget training-subset ρ 0.09–0.34 across the six backbone–dataset cells; long-budget Temporal Transformer 0.462 (FMS) / 0.795 (KIMORE) |
 | Native 25-joint layout, in-domain (Table S6) | KIMORE Ridge 0.599, HistGBR 0.653 (vs. 0.608 / 0.680 on the 17-joint layout); FMS-front / FMS-side HistGBR 0.313 / 0.238 (vs. 0.362 / 0.262) |
-| Native 25-joint layout, transfer (Table S9) | Every cross-dataset cell of the primary model within 0.06 ρ of zero; within-FMS views +0.169 / +0.142 |
+| Native 25-joint layout, transfer (Table S9) | Every cross-dataset cell of the primary model within 0.07 ρ of its 17-joint counterpart (largest absolute value 0.169); within-FMS views +0.169 / +0.142 |
 | Item-free transfer (Table 5) | In-domain 0.339 (FMS-front) / 0.646 (KIMORE); transfer −0.071 / −0.076 (FMS → KIMORE), +0.111 / +0.138 (KIMORE → FMS) |
 | Attribution agreement across domains | Primary HistGBR: ρ_attr = −0.147, J@5 = 0.25; Temporal Transformer control: ρ_attr = 0.319 ± 0.219 |
 | Occlusion profile agreement (Table S14) | Pooled 96-cell ρ = +0.277; joint-label permutation p = 0.27; cell-level permutation p = 0.006 |

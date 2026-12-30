@@ -395,6 +395,14 @@ def main():
         jobs = [(m, src, s, a.threads, a.epochs, a.lr, a.aug, a.tag)
                 for m in models for src in sources for s in seeds]
         jobs = [j for j in jobs if not (d / f"e2_{j[0]}_{j[1]}_s{j[2]}.json").exists()]
+        print(f"[e2] todo {len(jobs)} workers={a.workers} threads={a.threads} epochs={a.epochs}", flush=True)
+        t0 = time.time()
+        with ProcessPoolExecutor(max_workers=a.workers, initializer=_init, initargs=(a.threads,)) as ex:
+            futs = [ex.submit(task_e2, j) for j in jobs]
+            for i, fu in enumerate(as_completed(futs), 1):
+                r = fu.result()
+                print(f"  [{i}/{len(jobs)}] {time.time()-t0:.0f}s {r['model']}/{r['source']} s{r['seed']} "
+                      f"trainρ={r['train_rho']:+.3f} ({r['secs']:.0f}s)", flush=True)
     elif a.phase == "e3src":
         jobs = [(m, src, s, a.threads, a.epochs, a.lr, a.aug, a.tag)
                 for m in models for src in sources for s in seeds]
@@ -409,14 +417,6 @@ def main():
                       f"srcρ={r['src_rho']:+.3f} ({r['secs']:.0f}s)", flush=True)
         print("e3src done", flush=True)
         return
-        print(f"[e2] todo {len(jobs)} workers={a.workers} threads={a.threads} epochs={a.epochs}", flush=True)
-        t0 = time.time()
-        with ProcessPoolExecutor(max_workers=a.workers, initializer=_init, initargs=(a.threads,)) as ex:
-            futs = [ex.submit(task_e2, j) for j in jobs]
-            for i, fu in enumerate(as_completed(futs), 1):
-                r = fu.result()
-                print(f"  [{i}/{len(jobs)}] {time.time()-t0:.0f}s {r['model']}/{r['source']} s{r['seed']} "
-                      f"trainρ={r['train_rho']:+.3f} ({r['secs']:.0f}s)", flush=True)
     summ = aggregate(a.tag, models, seeds)
     print(json.dumps(summ, indent=1)[:4000])
 
